@@ -1,0 +1,12 @@
+services:
+  schedule-bot:
+    build: .
+    container_name: school-schedule-bot
+    restart: unless-stopped
+    mem_limit: 768m
+    shm_size: 256m
+    environment:
+      - TZ=Asia/Yekaterinburg
+    volumes:
+      - ./.env:/app/.env:ro
+      - ./data:/app/data
